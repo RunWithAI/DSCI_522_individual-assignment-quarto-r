@@ -23,8 +23,10 @@ jobs:
       - name: Render the report into one HTML file
         run: |
           quarto render reports/qmd_example.qmd --to html -M embed-resources:true
+          quarto render reports/qmd_example.qmd --to typst
           mkdir -p _site
           cp reports/qmd_example.html _site/index.html
+          cp reports/qmd_example.pdf _site/qmd_example.pdf
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
